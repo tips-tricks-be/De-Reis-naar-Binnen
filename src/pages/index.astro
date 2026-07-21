@@ -1,17 +1,127 @@
 ---
+import { getCollection, type CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import coverImg from "../assets/de-reis-naar-binnen.png";
+import "../styles/global.css"; // Zorgt dat Tailwind CSS overal geladen is
 
+// Haal alle hoofdstukken op
+const alleHoofdstukken = await getCollection("hoofdstukken");
+
+// Sorteer op hoofdstuknummer
+alleHoofdstukken.sort(
+  (a: CollectionEntry<"hoofdstukken">, b: CollectionEntry<"hoofdstukken">) =>
+    a.data.hoofdstukNummer - b.data.hoofdstukNummer,
+);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<!doctype html>
+<html lang="nl" class="scroll-smooth bg-slate-950 text-slate-100">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>De Reis Naar Binnen - Ludo Bausmans</title>
+  </head>
+  <body
+    class="bg-slate-950 text-slate-100 font-sans antialiased m-0 p-0 overflow-x-hidden"
+  >
+    <!-- FULL-SCREEN HERO SECTION -->
+    <section
+      class="relative w-full h-screen min-h-dvh flex flex-col justify-between items-center text-center p-6"
+    >
+      <!-- Achtergrond afbeelding -->
+      <Image
+        src={coverImg}
+        alt="De Reis Naar Binnen Cover"
+        class="absolute inset-0 w-full h-full object-cover md:object-[center_30%] object-center filter brightness-60 z-0"
+        loading="eager"
+      />
+ 
+      <!-- Donkere verlooplaag -->
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-slate-950/70 via-slate-950/20 to-slate-950 z-0 pointer-events-none"
+      >
+      </div>
+
+      <!-- Header / Titel bovenaan -->
+      <div class="pt-16 max-w-2xl mx-auto drop-shadow-lg z-10 relative">
+        <p
+          class="text-amber-400 uppercase tracking-widest text-xs md:text-sm font-semibold mb-2"
+        >
+          Een persoonlijke zoektocht
+        </p>
+        <h1
+          class="text-4xl md:text-6xl font-serif text-amber-100 tracking-wide"
+        >
+          De Reis Naar Binnen
+        </h1>
+        <p class="text-slate-300 italic mt-3 text-base md:text-lg font-light">
+          Ludo Bausmans
+        </p>
+      </div>
+
+      <!-- Scroll indicator onderaan -->
+      <div class="pb-10 animate-bounce z-10 relative">
+        <a
+          href="#hoofdstukken"
+          class="flex flex-col items-center text-amber-200 hover:text-white transition group"
+        >
+          <span
+            class="text-xs uppercase tracking-widest mb-2 font-medium opacity-80 group-hover:opacity-100"
+          >
+            Lees de hoofdstukken
+          </span>
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- HOOFDSTUKKEN OVERZICHT -->
+    <main id="hoofdstukken" class="max-w-4xl mx-auto px-6 py-20">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-serif text-amber-200 mb-4">Inhoudsopgave</h2>
+        <div class="h-0.5 w-16 bg-amber-500/50 mx-auto"></div>
+      </div>
+
+      <div class="grid gap-6">
+        {
+          alleHoofdstukken.map((hoofdstuk: CollectionEntry<"hoofdstukken">) => (
+            <a
+              href={`/hoofdstukken/${hoofdstuk.id}`}
+              class="group block p-6 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-amber-500/50 hover:bg-slate-900 transition-all duration-300"
+            >
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-amber-400/80 text-xs uppercase tracking-wider font-semibold">
+                    Hoofdstuk {hoofdstuk.data.hoofdstukNummer}
+                  </span>
+                  <h3 class="text-xl font-serif text-slate-100 group-hover:text-amber-200 transition">
+                    {hoofdstuk.data.titel}
+                  </h3>
+                  {hoofdstuk.data.beschrijving && (
+                    <p class="text-slate-400 text-sm mt-2 line-clamp-2">
+                      {hoofdstuk.data.beschrijving}
+                    </p>
+                  )}
+                </div>
+                <span class="text-slate-500 group-hover:text-amber-400 group-hover:translate-x-1 transition-all">
+                  &rarr;
+                </span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </main>
+  </body>
 </html>
