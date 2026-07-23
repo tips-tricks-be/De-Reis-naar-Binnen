@@ -1,6 +1,6 @@
 ---
-titel: "outro"
-hoofdstukNummer: 24
+titel: "Nawoord Dankwoord"
+hoofdstukNummer: 36
 beschrijving: "De mooiste reis die een mens kan maken, is de reis naar binnen."
 ---
 

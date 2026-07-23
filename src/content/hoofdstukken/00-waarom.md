@@ -1,5 +1,5 @@
 ---
-titel: "Intro"
+titel: "Voorwoord"
 hoofdstukNummer: 0
 beschrijving: "Waarom ik dit boek schrijf"
 ---
