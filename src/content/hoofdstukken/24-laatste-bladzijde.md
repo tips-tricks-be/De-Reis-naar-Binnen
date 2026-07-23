@@ -1,6 +1,6 @@
 ---
 titel: "outro"
-hoofdstukNummer: 8
+hoofdstukNummer: 24
 beschrijving: "De mooiste reis die een mens kan maken, is de reis naar binnen."
 ---
 
