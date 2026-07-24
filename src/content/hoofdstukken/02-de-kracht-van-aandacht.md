@@ -1,5 +1,5 @@
 ---
-titel: "De Kracht van Aandacht"
+titel: "De Eerste Bewuste Aandacht"
 hoofdstukNummer: 2
 beschrijving: "Alles begint met aandacht"
 ---
@@ -26,4 +26,22 @@ Soms dacht ik aan gisteren.
 Dan weer aan morgen.
 Even later was ik alweer bezig met iets totaal anders.
 Toch gebeurde er iets bijzonders.
-1
+Iedere keer dat ik mijn aandacht rustig terugbracht, werd de verbinding met mijn bewustzijn iets
+sterker.
+Ik ontdekte dat aandacht net zo werkt als een spier.
+Hoe vaker je haar bewust gebruikt, hoe sterker zij wordt.
+Na verloop van tijd merkte ik dat ik niet langer automatisch achter iedere gedachte aanliep.
+Ik begon eerst waar te nemen.
+Daarna pas te reageren.
+Dat kleine verschil veranderde veel.
+Rust ontstond niet doordat mijn gedachten verdwenen.
+Rust ontstond doordat ik niet langer iedere gedachte hoefde te volgen.
+Voor mij begon daar de echte reis naar binnen.
+Misschien ervaar jij dat anders.
+Misschien herken je juist iets van wat ik beschrijf.
+Daarom nodig ik je niet uit om mijn waarheid over te nemen.
+Ik nodig je uit om je eigen aandacht eens een paar minuten te observeren.
+Niet om iets te bereiken.
+Maar om jezelf te ontmoeten.
+Want waar aandacht bewust wordt, begint bewustzijn te groeien.
+
