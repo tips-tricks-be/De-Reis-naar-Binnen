@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://de-reis-naar-binnen.tips-tricks.be/sitemap.xml
+Sitemap: https://de-reis-naar-binnen.tips-tricks.be/sitemap-0.xml
